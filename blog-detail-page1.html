@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Detail</title>
+    <link rel="stylesheet" href="./css/style.css">
+
+    <style>
+        /* RESET */
+        * {
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* BODY */
+        body {
+            background: #F2F6FF;
+        }
+
+        /* PAGE WRAPPER */
+        .blog-page {
+            margin: auto;
+            border-radius: 24px;
+            padding: 32px 24px 40px;
+        }
+
+        /* NAVBAR */
+        .navbar__section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px 0px 18px;
+        }
+
+        .navbar__section ul {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            list-style: none;
+            gap: 50px;
+        }
+
+        .navbar__section ul a {
+            text-decoration: none;
+            color: #244F85;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        /* BLOG CARD */
+        .blog-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 32px;
+            margin: auto;
+            max-width: 1200px;
+        }
+
+        /* TAG + DATE */
+        .blog-meta {
+            margin-bottom: 12px;
+        }
+
+        .blog-tag {
+            display: inline-block;
+            border: 1px solid #244F85;
+            background: #F2F6FF;
+            color: #244F85;
+            font-size: 12px;
+            padding: 10px 12px;
+            border-radius: 999px;
+            margin-bottom: 8px;
+        }
+
+        .blog-date {
+            font-size: 12px;
+            color: #888;
+        }
+
+        /* TITLE */
+        .blog-title {
+            font-size: 32px;
+            font-weight: 700;
+            margin: 16px 0 24px;
+            color: #111;
+        }
+
+        /* IMAGE */
+        .blog-image {
+            width: 100%;
+            height: 260px;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 24px;
+        }
+
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* SECTION TITLE */
+        .blog-section-title {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #111;
+        }
+
+        /* PARAGRAPH */
+        .blog-text {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #555;
+            margin-bottom: 24px;
+        }
+
+        /* LIST */
+        .blog-list-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .blog-list {
+            font-size: 14px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .blog-list p {
+            margin-bottom: 12px;
+        }
+
+        /* TOGGLE BUTTON */
+        .nav-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 28px;
+            color: #244F85;
+            cursor: pointer;
+            position: absolute;
+            right: 20px;
+        }
+
+        .nav-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+        }
+
+        .nav-close button {
+            background: none;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            color: white;
+            line-height: 1;
+        }
+
+        /* BLOG DETAIL CONTENT */
+        .blog-detail-content {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 24px 16px 40px;
+            font-family: "Poppins", sans-serif;
+        }
+
+        /* PARAGRAPHS */
+        .blog-detail-content p {
+            font-size: 16px;
+            line-height: 1.75;
+            color: #5f6b7a;
+            margin-bottom: 20px;
+        }
+
+        /* HIGHLIGHT QUOTE BOX */
+        .blog-highlight-box {
+            background: #f6f7f9;
+            border-radius: 16px;
+            padding: 28px 32px;
+            margin: 32px 0;
+            position: relative;
+        }
+
+        /* QUOTE TEXT */
+        .blog-highlight-box p {
+            font-size: 17px;
+            font-weight: 500;
+            color: #2b2f36;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        /* AUTHOR / DESIGNATION */
+        .blog-quote-author {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: #244F85;
+        }
+
+
+
+        /* OFF-CANVAS MENU */
+        @media (max-width: 1000px) {
+
+            .navbar__section {
+                justify-content: flex-start;
+                position: relative;
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: #ffffff;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                gap: 32px;
+                box-shadow: -10px 0 30px rgba(0, 0, 0, 0.1);
+                transition: right 0.35s ease;
+                z-index: 999;
+            }
+
+            .nav-menu.active {
+                right: 0;
+                background: #244F85;
+            }
+
+            .nav-menu a {
+                font-size: 20px;
+                color: white !important;
+            }
+        }
+
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .blog-title {
+                font-size: 26px;
+            }
+
+            .blog-card {
+                padding: 24px;
+            }
+
+            .blog-menu {
+                display: none;
+            }
+
+            .blog-detail-content {
+                padding: 20px 14px 32px;
+            }
+
+            .blog-detail-content p {
+                font-size: 15px;
+            }
+
+            .blog-highlight-box {
+                padding: 22px 20px;
+            }
+
+            .blog-highlight-box p {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="blog-page">
+
+        <!-- NAV -->
+        <div class="blog-nav">
+
+            <div class="navbar__section">
+                <button class="nav-toggle" aria-label="Open menu">☰</button>
+
+                <ul class="nav-menu">
+                    <li class="nav-close">
+                        <button aria-label="Close menu">✕</button>
+                    </li>
+
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="index.html#about">About</a></li>
+                    <li><a href="index.html#achievements">Achievements</a></li>
+                    <li><a href="index.html#blogs">Blogs</a></li>
+                    <li><a href="index.html#contact">Contact</a></li>
+                </ul>
+
+            </div>
+
+
+        </div>
+
+        <!-- BLOG CARD -->
+        <div class="blog-card">
+
+            <div class="blog-meta">
+                <div class="blog-tag">Leadership in Action</div>
+                <div class="blog-date">January 19, 2026</div>
+            </div>
+
+            <h1 class="blog-title">How A N Nataraj Gowda is Redefining Public Service</h1>
+
+            <div class="blog-image">
+                <img src="./images/blog-detail.jpg" alt="Blog image">
+            </div>
+
+            <section class="blog-detail-content">
+
+                <!-- Intro Paragraphs -->
+                <p>
+                    Transformational leadership in public service requires vision, integrity, and a strong commitment to
+                    people.
+                    A N Nataraj Gowda demonstrates this leadership by redefining how governance can be more responsive,
+                    transparent, and inclusive. His approach focuses on strengthening public institutions while ensuring
+                    that
+                    policies and initiatives translate into meaningful outcomes for citizens across Karnataka.
+                </p>
+
+                <p>
+                    Redefining public service also involves adapting governance systems to changing social and
+                    technological
+                    realities. By emphasizing administrative efficiency, digital integration, and citizen-centric
+                    planning,
+                    Nataraj Gowda works to modernize public frameworks without compromising equity or accessibility. His
+                    leadership
+                    underscores the importance of trust, accountability, and collaboration in effective governance.
+                </p>
+
+                <!-- Highlight Quote Box -->
+                <div class="blog-highlight-box">
+                    <p>
+                        True public service leadership is about empowering people, building trust, and creating systems
+                        that
+                        serve every citizen with fairness, dignity, and purpose.
+                    </p>
+
+                    <span class="blog-quote-author">
+                        — A N Nataraj Gowda
+                    </span>
+                </div>
+
+                <!-- Additional Blog Content -->
+                <p>
+                    A key pillar of his transformational leadership is youth empowerment and capacity building. Through
+                    a strong
+                    focus on education, skill development, and digital literacy, he encourages young citizens to
+                    actively
+                    participate in governance and nation-building. This inclusive approach ensures that leadership
+                    development
+                    extends beyond institutions and into communities.
+                </p>
+
+                <p>
+                    By aligning innovation with ethical governance and long-term planning, A N Nataraj Gowda sets a
+                    benchmark
+                    for modern public leadership. His work illustrates how purposeful public service can drive
+                    sustainable
+                    development, strengthen civic engagement, and create governance models that are resilient,
+                    transparent,
+                    and people-centered.
+                </p>
+
+            </section>
+
+
+
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer_section">
+            <div class="container">
+                <div class="bx">
+                    <h4>Contact</h4>
+                    <div class="follow">
+                        <a href="">
+                            Linkedin
+                        </a>
+                        <a href="">
+                            X
+                        </a>
+                        <a href="">
+                            Instagram
+                        </a>
+                        <a href="">
+                            Facebook
+                        </a>
+                    </div>
+
+                    <div class="contact_box">
+                        <span>Email: office@natarajgowda.com</span>
+                        <a href="tel:+919844040482">
+                            <span>Mobile: +91 9844040482</span>
+                        </a>
+                        <span>Address: BALC, 10/15, 1st Floor G.T.Complex, Sunkadakatte, Bengaluru</span>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="margin: 0px;">
+
+            <div class="copyright-area" style="padding-bottom: 15px;">
+                <div class="copyright-inner">
+                    <div>
+                        <!--=== Copyright Text ===-->
+                        <div>
+                            <p>&copy; All Copyright
+                                <script>document.write(new Date().getFullYear());</script> by A N Nataraj Gowda
+                            </p>
+                        </div>
+                    </div>
+                    <div>
+                        <!--=== Copyright link ===-->
+                        <div>
+                            <a href="https://thinkb.agency/" target="_blank" rel="noopener noreferrer"
+                                style="text-decoration: none;color: white;">
+                                Designed and Developed by ThinkB
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+
+    </footer>
+
+
+    <script>
+        const toggle = document.querySelector(".nav-toggle");
+        const menu = document.querySelector(".nav-menu");
+        const closeBtn = document.querySelector(".nav-close button");
+
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("active");
+        });
+
+        closeBtn.addEventListener("click", () => {
+            menu.classList.remove("active");
+        });
+
+        document.querySelectorAll(".nav-menu a").forEach(link => {
+            link.addEventListener("click", () => {
+                menu.classList.remove("active");
+            });
+        });
+    </script>
+
+
+
+</body>
+
+</html>
