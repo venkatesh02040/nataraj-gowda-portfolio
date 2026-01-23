@@ -559,6 +559,62 @@ body {
 }
 
 
+.social-box {
+    display: flex;
+    gap: 12px;
+}
+
+.social-box a {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    border-radius: 10px;
+    background: #f2f2f2;
+    color: #333;
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.social-box a:hover {
+    transform: translateY(-3px);
+    background: #000;
+}
+
+/* Optional: brand colors on hover */
+.social-box a:hover .bi-linkedin {
+    color: white
+}
+
+.social-box a:hover .bi-twitter-x {
+    color: white
+}
+
+.social-box a:hover .bi-instagram {
+    color: white
+}
+
+.social-box a:hover .bi-facebook {
+    color: white
+}
+
+@media screen and (max-width: 1000px) {
+    .social-box a:hover {
+        transform: none;
+        background: none;
+    }
+
+    .social-box a:hover .bi-linkedin,
+    .social-box a:hover .bi-twitter-x,
+    .social-box a:hover .bi-instagram,
+    .social-box a:hover .bi-facebook {
+        color: #000;
+    }
+}
+
+
 
 
 .vision_statement {
